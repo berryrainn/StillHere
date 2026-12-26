@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_night">#161124</color>
+    <color name="bg_surface">#241B3B</color>
+    <color name="border_subtle">#2E234A</color>
+    <color name="text_primary">#F3EEFF</color>
+    <color name="text_muted">#B9AED6</color>
+    <color name="accent_high">#C792EA</color>
+    <color name="accent_mid">#F6B26B</color>
+    <color name="accent_low">#FF9EBB</color>
+    <color name="dnd_bg">#3A1F33</color>
+</resources>
