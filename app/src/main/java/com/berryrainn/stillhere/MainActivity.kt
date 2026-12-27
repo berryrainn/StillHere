@@ -7,13 +7,19 @@ import androidx.appcompat.app.AppCompatActivity
 class MainActivity : AppCompatActivity() {
 
     private lateinit var prefs: StillHerePrefs
+    private lateinit var syncManager: FirestoreSyncManager
+    private lateinit var myId: String
+    private lateinit var currentState: StillHereState
+    private lateinit var etPartnerName: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         prefs = StillHerePrefs(this)
-        val state = prefs.load()
+        syncManager = FirestoreSyncManager()
+        myId = prefs.getOrCreateDeviceId()
+        currentState = prefs.load()
 
         val etMyName = findViewById<EditText>(R.id.etMyName)
         val rgMascot = findViewById<RadioGroup>(R.id.rgMascot)
@@ -22,7 +28,7 @@ class MainActivity : AppCompatActivity() {
         val etMood = findViewById<EditText>(R.id.etMood)
         val etStatusNote = findViewById<EditText>(R.id.etStatusNote)
         val etPairCode = findViewById<EditText>(R.id.etPairCode)
-        val etPartnerName = findViewById<EditText>(R.id.etPartnerName)
+        etPartnerName = findViewById(R.id.etPartnerName)
         val etDistanceKm = findViewById<EditText>(R.id.etDistanceKm)
         val cbShareDistance = findViewById<CheckBox>(R.id.cbShareDistance)
         val cbAutoDnd = findViewById<CheckBox>(R.id.cbAutoDnd)
@@ -31,24 +37,29 @@ class MainActivity : AppCompatActivity() {
         val btnSaveAndSync = findViewById<Button>(R.id.btnSaveAndSync)
 
         // Populate fields
-        etMyName.setText(state.myName)
-        when (state.myMascot) {
+        etMyName.setText(currentState.myName)
+        when (currentState.myMascot) {
             "Bunny" -> rgMascot.check(R.id.rbMascotBunny)
             "Cat" -> rgMascot.check(R.id.rbMascotCat)
             "Fox" -> rgMascot.check(R.id.rbMascotFox)
             "Dog" -> rgMascot.check(R.id.rbMascotDog)
         }
-        sbMyBattery.progress = state.myBattery
-        tvBatteryLabel.text = "My Battery: ${state.myBattery}%"
-        etMood.setText(state.myMood)
-        etStatusNote.setText(state.statusNote)
-        etPairCode.setText(state.pairCode)
-        etPartnerName.setText(state.partnerName)
-        etDistanceKm.setText(state.distanceKm?.toString() ?: "")
-        cbShareDistance.isChecked = state.shareDistance
-        cbAutoDnd.isChecked = state.autoDndEnabled
-        sbDndThreshold.progress = state.dndThreshold
-        tvDndThreshold.text = "DND Threshold: ${state.dndThreshold}%"
+        sbMyBattery.progress = currentState.myBattery
+        tvBatteryLabel.text = "My Battery: ${currentState.myBattery}%"
+        etMood.setText(currentState.myMood)
+        etStatusNote.setText(currentState.statusNote)
+        etPairCode.setText(currentState.pairCode)
+        etPartnerName.setText(currentState.partnerName)
+        etDistanceKm.setText(currentState.distanceKm?.toString() ?: "")
+        cbShareDistance.isChecked = currentState.shareDistance
+        cbAutoDnd.isChecked = currentState.autoDndEnabled
+        sbDndThreshold.progress = currentState.dndThreshold
+        tvDndThreshold.text = "DND Threshold: ${currentState.dndThreshold}%"
+
+        // Start listening if a pair code is already saved
+        if (currentState.pairCode.isNotBlank()) {
+            startPartnerListener(currentState.pairCode)
+        }
 
         // Seekbar listeners
         sbMyBattery.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -77,15 +88,13 @@ class MainActivity : AppCompatActivity() {
                 else -> ""
             }
 
-            val updatedState = StillHereState(
-                pairCode = etPairCode.text.toString(),
+            val updatedState = currentState.copy(
+                pairCode = etPairCode.text.toString().trim().uppercase(),
                 myName = etMyName.text.toString(),
                 myMascot = mascot,
                 myBattery = sbMyBattery.progress,
                 myMood = etMood.text.toString(),
                 partnerName = etPartnerName.text.toString(),
-                partnerMascot = state.partnerMascot, // Kept from load for now as per instructions
-                partnerBattery = state.partnerBattery, // Kept from load
                 statusNote = etStatusNote.text.toString(),
                 distanceKm = etDistanceKm.text.toString().toIntOrNull(),
                 shareDistance = cbShareDistance.isChecked,
@@ -94,9 +103,51 @@ class MainActivity : AppCompatActivity() {
                 lastSyncedMillis = System.currentTimeMillis()
             )
 
+            currentState = updatedState
             prefs.save(updatedState)
             StillHereWidget.pushUpdate(this, updatedState)
-            Toast.makeText(this, "Settings saved and widget updated!", Toast.LENGTH_SHORT).show()
+
+            if (updatedState.pairCode.isNotBlank()) {
+                syncManager.pushMyState(updatedState.pairCode, myId, updatedState) { success ->
+                    val msg = if (success) {
+                        "Synced to Firestore & widget updated!"
+                    } else {
+                        "Saved locally (Firestore sync failed)"
+                    }
+                    Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+                }
+                startPartnerListener(updatedState.pairCode)
+            } else {
+                Toast.makeText(this, "Saved locally! Add a Pair Code to sync live.", Toast.LENGTH_SHORT).show()
+            }
         }
+    }
+
+    private fun startPartnerListener(pairCode: String) {
+        syncManager.listenToPartner(pairCode, myId) { pName, pMascot, pBattery, pNote, pDistance, pUpdated ->
+            val merged = currentState.copy(
+                partnerName = pName.ifBlank { currentState.partnerName },
+                partnerMascot = pMascot.ifBlank { currentState.partnerMascot },
+                partnerBattery = pBattery,
+                statusNote = pNote.ifBlank { currentState.statusNote },
+                distanceKm = pDistance,
+                lastSyncedMillis = if (pUpdated > 0L) pUpdated else System.currentTimeMillis()
+            )
+
+            currentState = merged
+            prefs.save(merged)
+            StillHereWidget.pushUpdate(this, merged)
+
+            runOnUiThread {
+                if (pName.isNotBlank() && etPartnerName.text.toString() != pName) {
+                    etPartnerName.setText(pName)
+                }
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        syncManager.stopListening()
+        super.onDestroy()
     }
 }

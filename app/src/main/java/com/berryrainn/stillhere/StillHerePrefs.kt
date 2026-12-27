@@ -2,6 +2,7 @@ package com.berryrainn.stillhere
 
 import android.content.Context
 import android.content.SharedPreferences
+import java.util.UUID
 
 class StillHerePrefs(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences("stillhere_prefs", Context.MODE_PRIVATE)
@@ -42,17 +43,26 @@ class StillHerePrefs(context: Context) {
         editor.putString("partner_mascot", state.partnerMascot.trim())
         editor.putInt("partner_battery", state.partnerBattery.coerceIn(0, 100))
         editor.putString("status_note", state.statusNote.trim())
-        
+
         if (state.distanceKm != null) {
             editor.putInt("distance_km", state.distanceKm)
         } else {
             editor.remove("distance_km")
         }
-        
+
         editor.putBoolean("share_distance", state.shareDistance)
         editor.putBoolean("auto_dnd_enabled", state.autoDndEnabled)
         editor.putInt("dnd_threshold", state.dndThreshold.coerceIn(0, 100))
         editor.putLong("last_synced_millis", state.lastSyncedMillis)
         editor.apply()
+    }
+
+    fun getOrCreateDeviceId(): String {
+        val existing = prefs.getString("device_id", null)
+        if (!existing.isNullOrEmpty()) return existing
+
+        val newId = UUID.randomUUID().toString()
+        prefs.edit().putString("device_id", newId).apply()
+        return newId
     }
 }
