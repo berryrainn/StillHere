@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_night"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Header -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="A LITTLE CLOSER"
+                    android:textColor="@color/accent_high"
+                    android:textSize="10sp"
+                    android:letterSpacing="0.2"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="StillHere"
+                    android:textColor="@color/text_primary"
+                    android:textSize="36sp"
+                    android:fontFamily="sans-serif-black"
+                    android:layout_marginTop="-4dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Stay connected, quietly."
+                    android:textColor="@color/text_muted"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_alignParentEnd="true"
+                android:background="@drawable/bg_card_violet"
+                android:padding="16dp" />
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="16dp"
+                android:src="@drawable/ic_moon_badge" />
+        </RelativeLayout>
+
+        <!-- Step 1 Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_violet"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+                <TextView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/bg_pill_dark"
+                    android:gravity="center"
+                    android:text="01"
+                    android:textColor="@color/accent_high"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:layout_marginEnd="8dp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Step 1: Your Profile"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold"
+                    android:textSize="15sp"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Name"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/etMyName"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_pill_dark"
+                android:paddingHorizontal="16dp"
+                android:hint="Y/N"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/border_violet"
+                android:textSize="14sp"
+                android:inputType="textPersonName"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pick your mascot"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:layout_marginBottom="12dp" />
+
+            <RadioGroup
+                android:id="@+id/rgMascot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <RadioButton
+                    android:id="@+id/rbMascotBunny"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_mascot_tile_selector"
+                    android:drawableTop="@drawable/ic_mascot_bunny_tile"
+                    android:drawablePadding="4dp"
+                    android:paddingTop="8dp"
+                    android:text="Bunny"
+                    android:textColor="@color/text_primary"
+                    android:textSize="10sp"
+                    android:gravity="center"
+                    android:layout_marginEnd="4dp"/>
+                <RadioButton
+                    android:id="@+id/rbMascotCat"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_mascot_tile_selector"
+                    android:drawableTop="@drawable/ic_mascot_cat_tile"
+                    android:drawablePadding="4dp"
+                    android:paddingTop="8dp"
+                    android:text="Cat"
+                    android:textColor="@color/text_primary"
+                    android:textSize="10sp"
+                    android:gravity="center"
+                    android:layout_marginHorizontal="2dp"/>
+                <RadioButton
+                    android:id="@+id/rbMascotFox"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_mascot_tile_selector"
+                    android:drawableTop="@drawable/ic_mascot_fox_tile"
+                    android:drawablePadding="4dp"
+                    android:paddingTop="8dp"
+                    android:text="Fox"
+                    android:textColor="@color/text_primary"
+                    android:textSize="10sp"
+                    android:gravity="center"
+                    android:layout_marginHorizontal="2dp"/>
+                <RadioButton
+                    android:id="@+id/rbMascotDog"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_mascot_tile_selector"
+                    android:drawableTop="@drawable/ic_mascot_dog_tile"
+                    android:drawablePadding="4dp"
+                    android:paddingTop="8dp"
+                    android:text="Dog"
+                    android:textColor="@color/text_primary"
+                    android:textSize="10sp"
+                    android:gravity="center"
+                    android:layout_marginStart="4dp"/>
+            </RadioGroup>
+
+            <Button
+                android:id="@+id/btnCustomAvatar"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_pill_dark"
+                android:text="Custom Avatar"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                app:backgroundTint="@null"
+                android:stateListAnimator="@null"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:strokeColor="@color/border_violet"/>
+        </LinearLayout>
+
+        <!-- Step 2 Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_violet"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+                <TextView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/bg_pill_dark"
+                    android:gravity="center"
+                    android:text="02"
+                    android:textColor="@color/accent_high"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:layout_marginEnd="8dp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Step 2: Connect"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold"
+                    android:textSize="15sp"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pair with a friend or partner to share your energy and mood."
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:layout_marginBottom="16dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_pill_dark"
+                android:padding="4dp">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingStart="12dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="YOUR INVITE CODE"
+                        android:textColor="@color/accent_high"
+                        android:textSize="9sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.1"/>
+                    <TextView
+                        android:id="@+id/tvMyCode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="BERRY6"
+                        android:textColor="@color/text_primary"
+                        android:textSize="18sp"
+                        android:fontFamily="monospace"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+                <Button
+                    android:id="@+id/btnShareCode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_btn_lavender"
+                    android:text="Share Code"
+                    android:textAllCaps="false"
+                    android:textColor="@color/bg_night"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null"
+                    android:paddingHorizontal="16dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginVertical="12dp"
+                android:text="or join them"
+                android:textColor="@color/border_violet"
+                android:textSize="10sp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <EditText
+                    android:id="@+id/etFriendCode"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_dark"
+                    android:paddingHorizontal="16dp"
+                    android:hint="6-character code"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/border_violet"
+                    android:textSize="13sp"
+                    android:inputType="textCapCharacters"
+                    android:maxLength="6"
+                    android:layout_marginEnd="8dp"/>
+                <Button
+                    android:id="@+id/btnConnect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_pill_dark"
+                    android:text="Connect"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp"
+                    app:backgroundTint="@null"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    app:strokeColor="@color/border_violet"
+                    android:paddingHorizontal="24dp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:src="@drawable/ic_moon_badge"
+                app:tint="@color/text_muted"
+                android:layout_marginEnd="6dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your updates are only shared with the person you pair with."
+                android:textColor="@color/text_muted"
+                android:textSize="10sp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

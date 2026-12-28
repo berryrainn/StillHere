@@ -1,12 +1,27 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_night">#161124</color>
-    <color name="bg_surface">#241B3B</color>
+    <!-- Backgrounds -->
+    <color name="bg_night">#0D0814</color>
+    <color name="bg_card">#1B1229</color>
+    <color name="bg_widget">#140E1F</color>
+    <color name="bg_widget_alt">#1D142C</color>
+
+    <!-- Borders & Dividers -->
+    <color name="border_violet">#382654</color>
     <color name="border_subtle">#2E234A</color>
-    <color name="text_primary">#F3EEFF</color>
-    <color name="text_muted">#B9AED6</color>
-    <color name="accent_high">#C792EA</color>
+
+    <!-- Accents -->
+    <color name="accent_high">#C99CFF</color>
     <color name="accent_mid">#F6B26B</color>
     <color name="accent_low">#FF9EBB</color>
-    <color name="dnd_bg">#3A1F33</color>
+    <color name="accent_light">#E2B8FF</color>
+
+    <!-- Text -->
+    <color name="text_primary">#F3EEFF</color>
+    <color name="text_muted">#B9AED6</color>
+
+    <!-- Status Specific -->
+    <color name="dnd_pill">#3A1F33</color>
+    <color name="pill_dark">#241B3B</color>
+    <color name="bg_mascot_tile">#241738</color>
 </resources>

@@ -29,6 +29,7 @@ class FirestoreSyncManager(
         val data = hashMapOf(
             "name" to state.myName.trim(),
             "mascot" to state.myMascot.trim(),
+            "avatarPath" to state.myAvatarPath,
             "battery" to state.myBattery.coerceIn(0, 100),
             "mood" to state.myMood.trim(),
             "statusNote" to state.statusNote.trim(),
@@ -56,6 +57,7 @@ class FirestoreSyncManager(
         onPartnerUpdate: (
             partnerName: String,
             partnerMascot: String,
+            partnerAvatarPath: String?,
             partnerBattery: Int,
             statusNote: String,
             distanceKm: Int?,
@@ -78,13 +80,14 @@ class FirestoreSyncManager(
 
                 val name = partnerDoc.getString("name") ?: ""
                 val mascot = partnerDoc.getString("mascot") ?: ""
+                val avatarPath = partnerDoc.getString("avatarPath")
                 val battery = (partnerDoc.getLong("battery") ?: 50L).toInt().coerceIn(0, 100)
                 val note = partnerDoc.getString("statusNote") ?: ""
                 val shareDist = partnerDoc.getBoolean("shareDistance") ?: false
                 val dist = if (shareDist) partnerDoc.getLong("distanceKm")?.toInt() else null
                 val updated = partnerDoc.getLong("updatedAt") ?: 0L
 
-                onPartnerUpdate(name, mascot, battery, note, dist, updated)
+                onPartnerUpdate(name, mascot, avatarPath, battery, note, dist, updated)
             }
     }
 
